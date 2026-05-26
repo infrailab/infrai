@@ -1,0 +1,59 @@
+# smithery.ai deployment manifest for @infrai/mcp-server
+# Docs: https://smithery.ai/docs/build/project-config
+# Mirrors server.json + .well-known/mcp.json. 56 tools across all 14 GA modules.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - infraiApiKey
+    properties:
+      infraiApiKey:
+        type: string
+        title: Infrai API Key
+        description: >-
+          Project API key (ifr_pk_proj_...). Forwarded as Authorization: Bearer.
+          Never logged or persisted. Get one via `infra activate` or the console.
+      infraiBaseUrl:
+        type: string
+        title: Infrai Base URL
+        default: https://api.infrailab.com
+        description: Control-plane base URL. Override for self-hosted / staging.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@infrai/mcp-server', '--transport', 'stdio'],
+      env: {
+        INFRAI_API_KEY: config.infraiApiKey,
+        INFRAI_BASE_URL: config.infraiBaseUrl || 'https://api.infrailab.com'
+      }
+    })
+  exampleConfig:
+    infraiApiKey: ifr_pk_proj_xxxxxxxxxxxxxxxxxxxxxxxx
+    infraiBaseUrl: https://api.infrailab.com
+
+# Metadata surfaced on the smithery listing page.
+name: infrai
+displayName: Infrai
+description: >-
+  One SDK, one key, one wallet, one bill for every online-infrastructure
+  capability an AI agent needs. 56 tools across all 14 GA modules: AI
+  chat/image/embed/video, email, SMS, scheduling, error/flags, analytics,
+  captcha, PDF, image processing, realtime, storage, billing, public URLs,
+  account.
+homepage: https://infrailab.com
+documentation: https://docs.infrailab.com
+repository: https://github.com/infrailab/infrai
+license: Apache-2.0
+icon: https://infrailab.com/logo.png
+tags:
+  - ai
+  - infrastructure
+  - email
+  - sms
+  - storage
+  - billing
+  - analytics
+  - realtime
+  - captcha
+  - pdf

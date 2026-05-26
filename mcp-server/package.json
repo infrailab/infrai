@@ -1,0 +1,70 @@
+{
+  "name": "@infrai/mcp-server",
+  "version": "0.1.0",
+  "description": "Infrai MCP Server — exposes 56 SDK tools across all 14 GA modules (ai chat/image/embed/video, email, sms, cron/queue/webhook, flag/error, analytics, captcha, pdf, image_process, realtime, storage, billing, public_url, account) to Claude Desktop, Cursor, Cline, Continue, Windsurf and any MCP-aware AI agent.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "infrai-mcp-server": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./tools": "./dist/tools/_registry.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run postbuild",
+    "postbuild": "node -e \"const fs=require('fs');fs.mkdirSync('dist/_discovery',{recursive:true});fs.copyFileSync('src/_discovery/manifest.json','dist/_discovery/manifest.json');\"",
+    "start": "node dist/index.js",
+    "start:stdio": "node dist/index.js --transport stdio",
+    "start:http": "node dist/index.js --transport http --port 3000",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/infrailab/infrai.git",
+    "directory": "integrations/mcp-server"
+  },
+  "keywords": [
+    "infrai",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "claude",
+    "cursor",
+    "sdk",
+    "ai-runtime",
+    "ai-video",
+    "comm-email",
+    "sms",
+    "scheduling",
+    "observability",
+    "feature-flags",
+    "analytics",
+    "captcha",
+    "pdf",
+    "image-processing",
+    "realtime",
+    "storage",
+    "billing"
+  ]
+}

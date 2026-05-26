@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.infrailab/infrai",
+  "description": "One SDK, one key, one wallet, one bill for every online-infrastructure capability an AI agent needs. 56 tools across all 14 GA modules (AI chat/image/embed/video, email, SMS, scheduling, error/flags, analytics, captcha, PDF, image processing, realtime, storage, billing, public URLs, account).",
+  "title": "Infrai",
+  "version": "0.1.0",
+  "homepage": "https://infrailab.com",
+  "documentation": "https://docs.infrailab.com",
+  "repository": {
+    "url": "https://github.com/infrailab/infrai",
+    "source": "github",
+    "subfolder": "integrations/mcp-server"
+  },
+  "license": "Apache-2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@infrai/mcp-server",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "runtimeHint": "npx",
+      "runtimeArguments": [
+        { "type": "named", "name": "--transport", "value": "stdio" }
+      ],
+      "environmentVariables": [
+        {
+          "name": "INFRAI_API_KEY",
+          "description": "Project API key (ifr_pk_proj_...). Forwarded as Bearer; never logged or persisted. Get one via `infra activate` or the console.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "INFRAI_BASE_URL",
+          "description": "Control-plane base URL. Defaults to https://api.infrailab.com.",
+          "isRequired": false,
+          "default": "https://api.infrailab.com"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.infrailab.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <INFRAI_API_KEY>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.infrailab": {
+      "toolCount": 56,
+      "gaModuleCount": 14,
+      "categories": ["ai", "infrastructure", "email", "sms", "storage", "billing", "analytics", "realtime"],
+      "wellKnown": "https://api.infrailab.com/.well-known/mcp.json"
+    }
+  }
+}
